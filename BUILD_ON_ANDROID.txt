@@ -1,0 +1,37 @@
+STUDIO BRIDGE — BUILD AN INSTALLABLE APK USING ONLY YOUR ANDROID PHONE
+
+This project is a native Android application (Java UI and native WAV processing), not a
+browser page or WebView wrapper. The APK has not yet been compiled or device-tested.
+
+EASIEST BUILD ROUTE: GitHub Actions (cloud build controlled from your phone)
+
+You do not need a PC or to install a large Android IDE on your REVVL 6. GitHub's cloud
+runner compiles the project and gives you an APK download.
+
+1. On your phone, open https://github.com/ and sign in or create a free account.
+2. Create a new repository. Name it studio-bridge-android. Choose Private if you prefer.
+3. On the new repository page, use Add file > Upload files.
+4. Extract this ZIP on your phone first. Upload the CONTENTS of the
+   StudioBridge_Native_v09_FLStudioMobile folder, including the hidden .github folder.
+   If the phone's file picker hides dot-folders, use GitHub's web editor to create
+   .github/workflows/android-apk.yml and paste in the workflow file from this project.
+5. Commit the uploaded files to the main branch.
+6. Open the repository's Actions tab. Select "Build Studio Bridge APK" and tap
+   "Run workflow" if it has not started automatically after the commit.
+7. Wait for the run to finish. Open the successful run and find Artifacts.
+8. Download "Studio-Bridge-debug-APK". Extract the downloaded artifact ZIP; inside is
+   app-debug.apk.
+9. Tap app-debug.apk. If Android asks, allow your browser or Files app to install
+   unknown apps for this installation, then install Studio Bridge.
+10. Launch Studio Bridge from your app drawer.
+
+IMPORTANT
+- This creates a debug/testing APK, not a Play Store release.
+- The first build may fail if source or build configuration needs correction. If it fails,
+  open the failed Actions run and share the error log so the build can be fixed.
+- A successful cloud build proves it compiled, but it still needs testing on the REVVL 6.
+- The current alpha supports PCM 16-bit mono/stereo WAV import and offline processing only.
+  MP3 import, recording, real-time monitoring, pitch correction, and multitrack editing
+  are not included yet.
+- This app works alongside FL Studio Mobile by exporting WAV. It is not an FL Studio
+  Mobile plugin; FL Studio Mobile Android does not load third-party VST plugins.
